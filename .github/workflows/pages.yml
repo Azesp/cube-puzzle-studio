@@ -27,7 +27,12 @@ jobs:
       - run: |
           mkdir -p _site/src
           cp index.html _site/
-          cp src/*.mjs _site/src/
+          cp src/*.mjs src/*.js _site/src/
+          mkdir -p _site/vendor
+          npm pack cubejs@1.3.2 --ignore-scripts
+          tar -xzf cubejs-1.3.2.tgz
+          cp package/lib/cube.js package/lib/solve.js _site/vendor/
+          cp package/LICENSE* _site/vendor/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
