@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {patterns} from '../src/patterns.mjs';import {solved,apply,inverse,isSolved} from '../src/cube.mjs';
+for(const p of patterns)test(p.id+' reversible',()=>{const s=apply(solved(),p.moves);assert.equal(isSolved(s),false);assert.deepEqual(apply(s,inverse(p.moves)),solved());});
+test('checkerboard has alternating face stickers',()=>{const s=apply(solved(),patterns[0].moves);for(const t of s){const a=t.n.findIndex(Boolean),b=(a+1)%3,c=(a+2)%3;assert.equal(t.color===solved().find(x=>x.n.every((v,i)=>v===t.n[i])).color,(t.p[b]+t.p[c])%2===0);}});
