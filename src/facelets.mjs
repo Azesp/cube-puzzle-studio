@@ -1,0 +1,6 @@
+import {solved} from './cube.mjs';
+const order='URFDLB';
+const orientation={U:[1,1,0,1,2,1],R:[0,1,2,-1,1,-1],F:[2,1,0,1,1,-1],D:[1,-1,0,1,2,-1],L:[0,-1,2,1,1,-1],B:[2,-1,0,-1,1,-1]};
+export function slots(){return [...order].flatMap(f=>{const [a,s,b,h,c,v]=orientation[f];return Array.from({length:9},(_,i)=>{const p=[0,0,0],n=[0,0,0];p[a]=n[a]=s;p[b]=(i%3-1)*h;p[c]=(Math.floor(i/3)-1)*v;return {p,n};});});}
+export function encode(state){return slots().map(t=>{const s=state.find(x=>x.p.every((v,i)=>v===t.p[i])&&x.n.every((v,i)=>v===t.n[i]));if(!s)throw Error('Missing sticker');return s.color;}).join('');}
+export function decode(value){if(typeof value!=='string'||value.length!==54||/[^URFDLB]/.test(value))throw Error('Enter exactly 54 face letters');for(const [i,f] of [...order].entries()){if(value.split(f).length!==10)throw Error('Each colour must occur nine times');if(value[i*9+4]!==f)throw Error('Fixed centres must match face labels');}const state=slots().map((t,i)=>({...t,color:value[i]}));const groups=s=>{const m=new Map();for(const t of s){const k=t.p.join(',');m.set(k,[...(m.get(k)||[]),t.color]);}return [...m.values()].map(x=>x.sort().join('')).sort().join('|');};if(groups(state)!==groups(solved()))throw Error('Invalid cubie colour combinations');return state;}
