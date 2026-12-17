@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test test/cube.test.mjs
+      - run: node --test test/*.test.mjs
       - run: node --check src/ui.mjs
       - uses: actions/configure-pages@v5
       - run: |
