@@ -1,0 +1,2 @@
+# Physical cube input
+Facelets are ordered U R F D L B, each read left to right and top to bottom looking directly at that face. Use centre colours to assign face letters. The codec validates sticker counts, fixed centres and cubie colour combinations. This is preliminary validation only: corner twist, edge flip and permutation parity are not yet checked. Do not treat accepted input as proof of solvability.
