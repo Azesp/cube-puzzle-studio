@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('deployment stamps immutable module paths and running commit',()=>{const y=read('.github/workflows/pages.yml');assert.match(y,/src-\$GITHUB_SHA/);assert.match(y,/BUILD_COMMIT_PLACEHOLDER/);assert.match(y,/version\.json/);});
+test('update controls and refresh event match UI',()=>{const html=read('index.html'),ui=read('src/ui.mjs');for(const id of ['checkUpdate','refreshApp','updateStatus'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('cube-before-refresh'));assert.ok(ui.includes('cube-before-refresh'));assert.ok(html.includes("cache:'no-store'"));assert.ok(ui.includes('validateLegality(candidate)'));assert.ok(ui.includes('localStorage.setItem'));});
